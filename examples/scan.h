@@ -12,7 +12,7 @@
 // **************************************************************
 
 template<typename Range, typename BinaryOp>
-auto scan(const Range& A, const BinaryOp&& binop) {
+auto scan(const Range& A, const BinaryOp& binop) {
   long n = A.size();
   long block_size = 100;
   using T = typename Range::value_type;
@@ -41,7 +41,7 @@ auto scan(const Range& A, const BinaryOp&& binop) {
       return v;});
 
     // recursive call
-    auto [part, total] = scan(sums, binop);
+    auto [part, total] = ::scan(sums, binop);
     auto partial = part;
 
     // expand back out

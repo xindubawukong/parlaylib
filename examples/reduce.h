@@ -8,7 +8,7 @@
 // **************************************************************
 
 template<typename Range, typename BinaryOp>
-auto reduce(const Range& A, const BinaryOp&& binop) {
+auto reduce(const Range& A, const BinaryOp& binop) {
   long n = A.size();
   using T = typename Range::value_type;
   long block_size = 100;
@@ -21,7 +21,7 @@ auto reduce(const Range& A, const BinaryOp&& binop) {
   }
 
   T L, R;
-  parlay::par_do([&] {L = reduce(parlay::make_slice(A).cut(0,n/2), binop);},
-                 [&] {R = reduce(parlay::make_slice(A).cut(n/2,n), binop);});
+  parlay::par_do([&] {L = ::reduce(parlay::make_slice(A).cut(0,n/2), binop);},
+                 [&] {R = ::reduce(parlay::make_slice(A).cut(n/2,n), binop);});
   return binop(L,R);
 }
