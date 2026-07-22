@@ -56,7 +56,8 @@ long triangle_count(const graph<vertex> &G) {
   auto count_from_a = [&] (const vertices& a) {
     auto as = parlay::make_slice(a);
     return parlay::reduce(parlay::delayed::map(as, [&] (vertex v) {
-      return intersect_size(as, parlay::make_slice(G[v]));}));};
+      const vertices& ngh = Gf[v];
+      return intersect_size(as, parlay::make_slice(ngh));}));};
 
   return parlay::reduce(parlay::map(Gf, count_from_a, 1));
 }

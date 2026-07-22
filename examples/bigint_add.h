@@ -50,7 +50,7 @@ bigint add(const Bigint1& a, const Bigint2& b, bool extra_one=false) {
     double_digit carry = extra_one;
     result = bigint::uninitialized(na);
     for (int i=0; i < na; i++) {
-      double_digit s = a[i] + (b[i] + carry);
+      double_digit s = a[i] + (B(i) + carry);
       result[i] = s & mask;
       carry = s >> digit_len;
     }
@@ -67,10 +67,10 @@ bigint add(const Bigint1& a, const Bigint2& b, bool extra_one=false) {
     auto z = delayed::zip(cc, parlay::iota(na));
     result = delayed::to_sequence(delayed::map(z, [&] (auto p) {
     	auto [ci, i] = p;
-    	return a[i] + B(i) + ci;}));
+	return a[i] + B(i) + (ci == yes) + (i == 0 && extra_one);}));
     //auto cc = parlay::scan(c, parlay::binary_op(f, propagate)).first;
     //result = parlay::tabulate(na, [&] (long i) {
-    //	return a[i] + B(i) + cc[i];});
+    //	return a[i] + B(i) + (cc[i] == yes) + (i == 0 && extra_one);});
   }
   if ((a_sign == b_sign) && ((result[na-1] >> (digit_len - 1)) != a_sign))
     result.push_back(a_sign ? mask : 1u);

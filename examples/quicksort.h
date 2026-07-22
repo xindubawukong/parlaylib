@@ -25,7 +25,7 @@ void qsort(Range in, Range out, Less less) {
     parlay::copy(split.cut(nl,nm), out.cut(nl,nm));
     parlay::par_do(
         [&] { qsort(split.cut(0,nl), out.cut(0,nl), less);},
-        [&] { qsort(split.cut(nm,n), in.cut(nm,n), less);});
+        [&] { qsort(split.cut(nm,n), out.cut(nm,n), less);});
   }
 }
 
